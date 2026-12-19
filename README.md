@@ -9,14 +9,14 @@ This repository hosts the simulation code, numerical datasets, and final paper f
 
 The paper, *"Statistical Mechanics of Quantum LDPC Error Correction: First-Order Transitions and Variational Decoding Barriers"*, studies how error thresholds and practical decoding of quantum error-correcting (QEC) codes map onto equilibrium statistical mechanics of disordered spin models along the Nishimori line:
 
-- **From Local 2D Codes to Non-Local qLDPC Codes:** Starting from the 1D classical repetition code and Kitaev's 2D toric code (2D random-bond Ising model), the paper contrasts local 2D color codes (the continuous 2D Baxter–Wu transition) against non-local multi-body quantum low-density parity-check (qLDPC) codes—specifically IBM's Bivariate Bicycle (BB) family—and random-regular expanders at identical local coordination (`c = 6, p = 3`).
+- **From Local 2D Codes to Non-Local qLDPC Codes:** Starting from the 1D classical repetition code and Kitaev's 2D toric code (2D random-bond Ising model), the paper contrasts local 2D color codes (the continuous 2D Baxter–Wu transition) against non-local multi-body quantum low-density parity-check (qLDPC) codes—specifically IBM's Bivariate Bicycle (BB) family—and random-regular expanders at identical local coordination (`c = 6, s = 3`).
 - **First-Order Transitions & Code-Rate Shift:** Using Landau–Bethe theory and controlled parallel-tempering Monte Carlo simulations with multi-histogram (WHAM) reweighting, we reproduce the continuous 2D Baxter–Wu transition, verify strong first-order coexistence on girth-at-least-6 BB tori and expanders (including unique-ground-state `k = 0` controls), and demonstrate a parameter-free linear shift of the transition point with the quantum encoding rate.
 - **Variational Decoding Barriers:** Framing belief propagation as Bethe free-energy minimization, we separate qLDPC decoding failures into a local short-loop instability (negative Bethe entropy on overlapping cycles, cured by Kikuchi's cluster variation method) and a global cubic spinodal barrier on the dual graph, confirmed directly via single-temperature Nishimori hysteresis simulations.
 
 ## Code & Datasets
 
 - **C Monte Carlo Engine (`code/mc_engine.c`, `code/mc_wrapper.py`):** Compiled C parallel-tempering Metropolis simulator (using `xoshiro256**`) over general multi-spin hypergraphs, wrapped in Python with Ferrenberg–Swendsen WHAM reweighting.
-- **Code Constructors (`code/codes.py`):** Exact parity-check matrix builders for 2D Baxter–Wu color codes, IBM Bivariate Bicycle codes (including `k = 0` controls), and random-regular `(c = 6, p = 3)` expanders.
+- **Code Constructors (`code/codes.py`):** Exact parity-check matrix builders for 2D Baxter–Wu color codes, IBM Bivariate Bicycle codes (including `k = 0` controls), and random-regular `(c = 6, s = 3)` expanders.
 - **Simulation Benchmarks (`code/exp1_clean_fss.py`, `code/exp1b_nishimori.py`):** Reproduces the clean (`p = 0`) finite-size scaling dataset across 20 systems (`data/exp1a_clean_fss.json`) and the 74-batch disordered Nishimori-line equilibration audit and single-temperature hysteresis dataset (`data/exp1b_nishimori.json`).
 - **Figure Generation (`code/make_figures.py`):** Reproduces all quantitative theoretical and numerical figures in the paper directly from the saved JSON datasets in `data/`.
 
