@@ -13,6 +13,13 @@ The paper, *"Statistical Mechanics of Quantum LDPC Error Correction: First-Order
 - **First-Order Transitions & Code-Rate Shift:** Using Landau–Bethe theory and controlled parallel-tempering Monte Carlo simulations with multi-histogram (WHAM) reweighting, we reproduce the continuous 2D Baxter–Wu transition, verify strong first-order coexistence on girth-at-least-6 BB tori and expanders (including unique-ground-state `k = 0` controls), and demonstrate a parameter-free linear shift of the transition point with the quantum encoding rate.
 - **Variational Decoding Barriers:** Framing belief propagation as Bethe free-energy minimization, we separate qLDPC decoding failures into a local short-loop instability (negative Bethe entropy on overlapping cycles, cured by Kikuchi's cluster variation method) and a global cubic spinodal barrier on the dual graph, confirmed directly via single-temperature Nishimori hysteresis simulations.
 
+<p align="center">
+  <img src="assets/key_results.png" alt="Landau-Bethe cubic barrier, coexistence-barrier scaling, and code-rate shift" width="100%">
+</p>
+<p align="center">
+  <em>Key results (Fig. 4 of the paper): (a) exact Landau–Bethe cubic barrier for three-body interactions (s = 3 vs. s = 2), (b) four geometric barrier-scaling regimes at fixed coordination (c = 6, s = 3), and (c) linear code-rate shift across 11 Bivariate Bicycle codes matching the unfitted Bethe slope -0.635.</em>
+</p>
+
 ## Code & Datasets
 
 - **C Monte Carlo Engine (`code/mc_engine.c`, `code/mc_wrapper.py`):** Compiled C parallel-tempering Metropolis simulator (using `xoshiro256**`) over general multi-spin hypergraphs, wrapped in Python with Ferrenberg–Swendsen WHAM reweighting.
