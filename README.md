@@ -2,7 +2,8 @@
 
 Simulation code, exact analytical solvers, and datasets accompanying the course term paper:
 
-> **Statistical Mechanics of Quantum LDPC Error Correction: First-Order Transitions and Variational Decoding Barriers**
+> **Statistical Mechanics of Quantum LDPC Error Correction: First-Order Transitions and Variational Decoding Barriers**  
+> Full Paper PDF: [`paper/main.pdf`](paper/main.pdf)
 
 ## Overview
 
@@ -30,6 +31,8 @@ This repository provides a self-contained C/Python implementation for studying t
 ├── Makefile
 ├── README.md
 ├── LICENSE
+├── paper/
+│   └── main.pdf             # Full 10-page Physical Review formatted paper (PDF)
 ├── code/
 │   ├── mc_engine.c          # C parallel-tempering & hysteresis engine (xoshiro256**)
 │   ├── codes.py             # CSS/qLDPC constructors (Baxter–Wu, IBM BB, k=0 controls, expanders)
