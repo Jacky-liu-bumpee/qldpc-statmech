@@ -230,20 +230,19 @@ def make_fig5_nishimori_coex():
 
     fig, ax = plt.subplots(1, 1, figsize=(3.35, 2.02))
     coex_picks = [
-        ("BB_288",    0.120, C_BLUE,   "-",  1.65, r"$\mathrm{BB}_{288}$ ($n=288,\,p=0.120$)"),
-        ("RR3_Ns144", 0.115, C_ORANGE, "-",  1.60, r"Expander RR$_{144}$ ($288,\,p=0.115$)"),
-        ("BB_144",    0.140, C_GREEN,  "--", 1.35, r"$\mathrm{BB}_{144}$ ($n=144,\,p=0.140$)"),
-        ("BW_12x12",  0.115, C_SKY,    ":",  1.50, r"2D Color / BW ($288,\,p=0.115$)"),
+        ("BB_288",    0.120, C_BLUE,   "-",  1.65, 0.026, r"$\mathrm{BB}_{288}$ ($n=288,\,p=0.120$)"),
+        ("RR3_Ns144", 0.115, C_ORANGE, "-",  1.60, 0.026, r"Expander $\mathrm{RR3}_{144}$ ($288,\,p=0.115$)"),
+        ("BB_144",    0.140, C_GREEN,  "--", 1.40, 0.042, r"$\mathrm{BB}_{144}$ ($n=144,\,p=0.140$)"),
+        ("BW_12x12",  0.115, C_SKY,    ":",  1.50, 0.026, r"2D Color / BW ($288,\,p=0.115$)"),
     ]
     q_smooth = np.linspace(0.34, 1.00, 240)
-    sigma_kde = 0.026
-    for cname, p_tgt, col, ls, lw, leg in coex_picks:
+    for cname, p_tgt, col, ls, lw, sig, leg in coex_picks:
         row = min(d1b[cname], key=lambda r: abs(r["p"] - p_tgt))
         qg = np.array(row["q_grid"])
         pq = np.array(row["P_Q"])
         nz = pq > 0
-        diff = (q_smooth[:, None] - qg[None, nz]) / sigma_kde
-        dens = np.sum(pq[None, nz] * np.exp(-0.5 * diff * diff), axis=1) / (sigma_kde * np.sqrt(2.0 * np.pi))
+        diff = (q_smooth[:, None] - qg[None, nz]) / sig
+        dens = np.sum(pq[None, nz] * np.exp(-0.5 * diff * diff), axis=1) / (sig * np.sqrt(2.0 * np.pi))
         ax.plot(q_smooth, dens, ls=ls, color=col, lw=lw, label=leg)
 
     ax.annotate("PM peak", xy=(0.56, 2.82), xytext=(0.64, 3.35),
@@ -354,7 +353,7 @@ def make_singlecol_sec4_figs():
 
     hyst_series = [
         ("BB_288",    C_BLUE,   "o-",  r"$\mathrm{BB}_{288}$ ($n=288$)"),
-        ("RR3_Ns144", C_ORANGE, "s--", r"Expander RR$_{144}$ ($288$)"),
+        ("RR3_Ns144", C_ORANGE, "s--", r"Expander $\mathrm{RR3}_{144}$ ($288$)"),
         ("BB_144",    C_GREEN,  "D-",  r"$\mathrm{BB}_{144}$ ($n=144$)"),
         ("BW_12x12",  C_SKY,    "^:",  r"2D Color / BW ($n=288$)"),
     ]
