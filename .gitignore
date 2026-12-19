@@ -1,0 +1,8 @@
+*.so
+*.dylib
+*.o
+__pycache__/
+*.pyc
+.DS_Store
+figures/*.png
+figures/*.pdf
